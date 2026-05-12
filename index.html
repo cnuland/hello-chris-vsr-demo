@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>vLLM Semantic Router — Smarter Routing for Safer AI</title>
+<title>vLLM Semantic Router: Smarter Routing for Safer AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800;900&family=Red+Hat+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -769,6 +769,126 @@ canvas#particleCanvas {
   margin-top: 6px;
 }
 
+/* ── Scene: Fine-Tuning Pipeline ── */
+#scene-pipeline .pipeline-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 960px;
+  margin-right: 320px;
+}
+#scene-pipeline h2 {
+  font-size: 30px;
+  font-weight: 800;
+}
+.pipeline-boundary {
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.pipeline-boundary.visible { opacity: 1; }
+.pipeline-boundary .boundary-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+.pipeline-flow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: center;
+  border: 1.5px dashed rgba(238,0,0,0.35);
+  border-radius: 16px;
+  padding: 28px 50px 55px;
+}
+.pipe-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: all 0.5s ease;
+  flex-shrink: 0;
+}
+.pipe-stage.visible { opacity: 1; }
+.pipe-node {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 18px;
+  text-align: center;
+  min-width: 130px;
+  transition: all 0.4s ease;
+}
+.pipe-node .pipe-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.pipe-node .pipe-sub {
+  font-size: 13px;
+  color: var(--text-dim);
+  font-family: 'Red Hat Mono', monospace;
+  line-height: 1.5;
+}
+.pipe-node.pipe-active {
+  box-shadow: 0 0 16px rgba(238,0,0,0.3);
+  border-color: var(--red);
+}
+.pipe-tech {
+  font-size: 12px;
+  font-family: 'Red Hat Mono', monospace;
+  font-weight: 600;
+  color: var(--red);
+  background: rgba(238,0,0,0.1);
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.pipe-tech.visible { opacity: 1; }
+.pipe-arrow {
+  font-size: 24px;
+  color: var(--text-dim);
+  padding-top: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  flex-shrink: 0;
+}
+.pipe-arrow.visible { opacity: 1; }
+.pipeline-metrics {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+}
+.pipe-metric {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 16px;
+  text-align: center;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.pipe-metric.visible { opacity: 1; }
+.pipe-metric .metric-val {
+  font-size: 26px;
+  font-weight: 800;
+  font-family: 'Red Hat Mono', monospace;
+}
+.pipe-metric .metric-label {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
+
 /* ── Scene: Data Sovereignty ── */
 #scene-sovereignty .sov-layout {
   display: flex;
@@ -1464,7 +1584,7 @@ canvas#particleCanvas {
       <div class="challenge-card" id="ch-cost">
         <div class="icon" style="color:var(--red)">$$$</div>
         <div class="card-title">Unnecessary Spend</div>
-        <div class="card-desc">Requests often route to expensive SaaS models when they don't need to — simple lookups that a local model handles just as well.</div>
+        <div class="card-desc">Requests often route to expensive SaaS models when they don't need to. Simple lookups that a local model handles just as well.</div>
       </div>
       <div class="challenge-card" id="ch-data">
         <div class="icon" style="color:var(--yellow)">&#x1f512;</div>
@@ -1474,7 +1594,7 @@ canvas#particleCanvas {
       <div class="challenge-card" id="ch-safety">
         <div class="icon" style="color:var(--magenta)">&#x26A0;</div>
         <div class="card-title">Safety Gaps</div>
-        <div class="card-desc">No content filtering between user prompts and model inference — jailbreaks and unsafe content pass through.</div>
+        <div class="card-desc">No content filtering between user prompts and model inference. Jailbreaks and unsafe content pass through.</div>
       </div>
       <div class="challenge-card" id="ch-latency">
         <div class="icon" style="color:var(--blue)">&#x23F1;</div>
@@ -1488,7 +1608,7 @@ canvas#particleCanvas {
   </div>
   <div class="explainer">
     <h3>Why This Matters Now</h3>
-    <p>As enterprise gen AI moves from prototypes to production, organizations deploy <em>multiple models</em> — local, cloud, specialized, general-purpose.</p>
+    <p>As enterprise gen AI moves from prototypes to production, organizations deploy <em>multiple models</em>. Local, cloud, specialized, general-purpose.</p>
     <p>Without semantic awareness, the infrastructure can't enforce <em>data policies</em>, optimize for <em>cost</em>, or ensure <em>safety</em>.</p>
     <div class="takeaway">
       <p>vLLM Semantic Router solves this by making the routing layer content-aware.</p>
@@ -1526,7 +1646,7 @@ canvas#particleCanvas {
     <div class="arch-components">
       <div class="component-card" id="comp-classify">
         <div class="comp-title" style="color:var(--red)">Classification Engine</div>
-        <div class="comp-desc">Neural classifiers on mmBERT-32K (307M params, 1,800+ languages). Jailbreak, PII, hallucination, domain, intent, and more — all as routing signals.</div>
+        <div class="comp-desc">Neural classifiers on mmBERT-32K (307M params, 1,800+ languages). Jailbreak, PII, hallucination, domain, intent, and more. All as routing signals.</div>
       </div>
       <div class="component-card" id="comp-signals">
         <div class="comp-title" style="color:var(--blue)">Signal-Decision Architecture</div>
@@ -1543,7 +1663,7 @@ canvas#particleCanvas {
     <p>The router sits transparently between clients and backends. Clients send requests to <em>port 8899</em> using standard <em>OpenAI-compatible APIs</em>.</p>
     <p>Envoy's <em>External Processing filter</em> (ExtProc) intercepts each request via gRPC, classifies it, and routes to the right model.</p>
     <div class="takeaway">
-      <p>Clients always send model: "auto" — the router selects the actual backend transparently.</p>
+      <p>Clients always send model: "auto". The router selects the actual backend transparently.</p>
     </div>
   </div>
 </div>
@@ -1554,24 +1674,24 @@ canvas#particleCanvas {
 <div class="scene" id="scene-capabilities">
   <div class="text-slide">
     <h2>What vLLM Semantic Router Does</h2>
-    <p class="lead">A <em>request classifier</em> that sits in front of your LLM backends &mdash; the system-level intelligence for mixture-of-models.</p>
+    <p class="lead">A <em>request classifier</em> that sits in front of your LLM backendsthe system-level intelligence for mixture-of-models.</p>
     <div class="text-columns">
       <div>
         <div class="col-title" style="color:var(--red);">Core Capabilities</div>
         <ul class="bullet-list" id="cap-left">
-          <li id="cap-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Semantic classification</strong> &mdash; inspects request content, not just headers, to understand intent and complexity</span></li>
-          <li id="cap-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Policy-driven routing</strong> &mdash; signal-decision rules enforce which model handles each request class</span></li>
-          <li id="cap-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Safety-aware signals</strong> &mdash; neural classifiers detect jailbreaks, PII, and hallucinations as routing signals &mdash; pair with dedicated guardrails for defense in depth</span></li>
-          <li id="cap-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Semantic caching</strong> &mdash; HNSW vector similarity catches paraphrased duplicates, not just exact matches</span></li>
+          <li id="cap-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Semantic classification</strong>inspects request content, not just headers, to understand intent and complexity</span></li>
+          <li id="cap-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Policy-driven routing</strong>signal-decision rules enforce which model handles each request class</span></li>
+          <li id="cap-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Safety-aware signals</strong>neural classifiers detect jailbreaks, PII, and hallucinations as routing signalspair with dedicated guardrails for defense in depth</span></li>
+          <li id="cap-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Semantic caching</strong>HNSW vector similarity catches paraphrased duplicates, not just exact matches</span></li>
         </ul>
       </div>
       <div>
         <div class="col-title" style="color:var(--blue);">Key Design Principles</div>
         <ul class="bullet-list" id="cap-right">
-          <li id="cap-5"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Zero code changes</strong> &mdash; OpenAI-compatible API throughout; clients send model: &quot;auto&quot;</span></li>
-          <li id="cap-6"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Transparent to clients</strong> &mdash; sits between Envoy and backends via ExtProc; no SDK changes needed</span></li>
-          <li id="cap-7"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Kubernetes-native</strong> &mdash; IntelligentPool and IntelligentRoute CRDs, Helm chart, HPA-compatible</span></li>
-          <li id="cap-8"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>1,800+ languages</strong> &mdash; mmBERT-32K classifier with 307M parameters handles multilingual workloads</span></li>
+          <li id="cap-5"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Zero code changes</strong>OpenAI-compatible API throughout; clients send model: &quot;auto&quot;</span></li>
+          <li id="cap-6"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Transparent to clients</strong>sits between Envoy and backends via ExtProc; no SDK changes needed</span></li>
+          <li id="cap-7"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Kubernetes-native</strong>IntelligentPool and IntelligentRoute CRDs, Helm chart, HPA-compatible</span></li>
+          <li id="cap-8"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>1,800+ languages</strong>mmBERT-32K classifier with 307M parameters handles multilingual workloads</span></li>
         </ul>
       </div>
     </div>
@@ -1597,11 +1717,11 @@ canvas#particleCanvas {
         <div style="font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-bottom:4px;">Signals</div>
         <div class="signal-item" id="sig-keyword">
           <div class="sig-name" style="color:var(--yellow)">Keyword Matching</div>
-          <div class="sig-desc">"prove", "theorem", "debug", "implement" — fast surface-level classification</div>
+          <div class="sig-desc">"prove", "theorem", "debug", "implement". Fast surface-level classification</div>
         </div>
         <div class="signal-item" id="sig-embed">
           <div class="sig-name" style="color:var(--blue)">Embedding Similarity</div>
-          <div class="sig-desc">Anchor prompts + cosine similarity — catches paraphrased intent beyond keywords</div>
+          <div class="sig-desc">Anchor prompts + cosine similarity. Catches paraphrased intent beyond keywords</div>
         </div>
         <div class="signal-item" id="sig-neural">
           <div class="sig-name" style="color:var(--magenta)">Neural Classifiers</div>
@@ -1609,7 +1729,7 @@ canvas#particleCanvas {
         </div>
         <div class="signal-item" id="sig-domain">
           <div class="sig-name" style="color:var(--green)">Domain Classification</div>
-          <div class="sig-desc">Auto-detect math, code, creative writing, medical, legal — no manual keywords needed</div>
+          <div class="sig-desc">Auto-detect math, code, creative writing, medical, legal. No manual keywords needed</div>
         </div>
       </div>
       <div style="display:flex;align-items:center;font-size:24px;color:var(--text-dim)">&rarr;</div>
@@ -1649,7 +1769,7 @@ canvas#particleCanvas {
   <div class="explainer">
     <h3>Priority-Based Evaluation</h3>
     <p>Decisions are evaluated <em>highest priority first</em>. The first matching rule wins. Safety rules at P90+ always fire before routing decisions.</p>
-    <p>Every response includes <em>x-vsr-*</em> headers for full observability — you can see exactly which decision fired and why.</p>
+    <p>Every response includes <em>x-vsr-*</em> headers for full observability. You can see exactly which decision fired and why.</p>
     <div class="takeaway">
       <p>The DSL compiles human-readable rules into optimized YAML, Kubernetes CRDs, or Helm values.</p>
     </div>
@@ -1730,19 +1850,19 @@ canvas#particleCanvas {
       <div class="ft-card" id="ft-before">
         <div class="ft-title">Pretrained Embeddings</div>
         <div class="ft-value" style="color:var(--yellow)">80.4%</div>
-        <div class="ft-detail">1 in 5 requests misrouted — wrong model, wrong cost tier</div>
+        <div class="ft-detail">1 in 5 requests misrouted. Wrong model, wrong cost tier</div>
       </div>
       <div class="ft-card" id="ft-after">
         <div class="ft-title">Fine-Tuned Embeddings</div>
         <div class="ft-value" style="color:var(--green)">98.5%</div>
-        <div class="ft-detail">Only 3 errors in 204 tests — all at MEDIUM/COMPLEX boundary</div>
+        <div class="ft-detail">Only 3 errors in 204 tests. All at MEDIUM/COMPLEX boundary</div>
       </div>
     </div>
   </div>
   <div class="explainer">
     <h3>Fine-Tuning the Router</h3>
     <p>The pretrained embedding model (all-MiniLM-L6-v2) achieves only <em>80.4% accuracy</em> for complexity-tier classification.</p>
-    <p>Using <em>BatchAllTripletLoss</em> with synthetic data generation, we pushed accuracy to <em>98.5%</em> — a +18% improvement with just 805 training examples.</p>
+    <p>Using <em>BatchAllTripletLoss</em> with synthetic data generation, we pushed accuracy to <em>98.5%</em>. A +18% improvement with just 805 training examples.</p>
     <div class="takeaway">
       <p>For telecom and enterprise workloads, accurate routing means 86% of requests stay on free local models.</p>
     </div>
@@ -1757,17 +1877,17 @@ canvas#particleCanvas {
     <h2>Fine-Tuning the Router for Production</h2>
     <p class="lead">Pretrained embeddings misroute <em>1 in 5 requests</em>. Fine-tuning with synthetic data and contrastive learning closes that gap.</p>
     <ul class="bullet-list" id="ft-bullets">
-      <li id="ft-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>The problem:</strong> all-MiniLM-L6-v2 achieves only 80.4% accuracy on 4-tier complexity classification (SIMPLE / MEDIUM / COMPLEX / REASONING) &mdash; MEDIUM tier recall was just 62.5%</span></li>
-      <li id="ft-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Synthetic data generation:</strong> 805 training examples from 48 seed anchors using 6 strategies &mdash; paraphrase, domain transfer, boundary cases, hard negatives, real-world patterns, and perturbation</span></li>
-      <li id="ft-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Key breakthrough:</strong> switching from MNRL to BatchAllTripletLoss with GROUP_BY_LABEL batch sampling &mdash; forces the model to learn every tier boundary in every batch</span></li>
-      <li id="ft-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Result: 98.5% accuracy</strong> &mdash; only 3 errors in 204 tests, all at the genuinely ambiguous MEDIUM/COMPLEX boundary. Misrouting rate dropped from 19.6% to 1.5%</span></li>
-      <li id="ft-5"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Production path:</strong> 23M parameter model fine-tunes in under 2 hours on CPU. Drops into the router as a model swap &mdash; no architecture changes, no redeployment</span></li>
+      <li id="ft-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>The problem:</strong> all-MiniLM-L6-v2 achieves only 80.4% accuracy on 4-tier complexity classification (SIMPLE / MEDIUM / COMPLEX / REASONING)MEDIUM tier recall was just 62.5%</span></li>
+      <li id="ft-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Synthetic data generation:</strong> 805 training examples from 48 seed anchors using 6 strategiesparaphrase, domain transfer, boundary cases, hard negatives, real-world patterns, and perturbation</span></li>
+      <li id="ft-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Key breakthrough:</strong> switching from MNRL to BatchAllTripletLoss with GROUP_BY_LABEL batch samplingforces the model to learn every tier boundary in every batch</span></li>
+      <li id="ft-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Result: 98.5% accuracy</strong>only 3 errors in 204 tests, all at the genuinely ambiguous MEDIUM/COMPLEX boundary. Misrouting rate dropped from 19.6% to 1.5%</span></li>
+      <li id="ft-5"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Production path:</strong> 23M parameter model fine-tunes in under 2 hours on CPU. Drops into the router as a model swapno architecture changes, no redeployment</span></li>
     </ul>
   </div>
   <div class="explainer">
     <h3>Why This Matters</h3>
     <p>Accurate routing is the <em>foundation</em> for every use case: cost optimization only works if requests actually land on the right model.</p>
-    <p>Even with fine-tuning, routing is <em>layer one</em> of defense in depth &mdash; guardrails and egress controls must still backstop misclassifications.</p>
+    <p>Even with fine-tuning, routing is <em>layer one</em> of defense in depthguardrails and egress controls must still backstop misclassifications.</p>
     <div class="takeaway">
       <p>Loss function selection mattered more than data volume: +18% from the right loss vs. +2% from more data.</p>
     </div>
@@ -1775,7 +1895,100 @@ canvas#particleCanvas {
 </div>
 
 <!-- ════════════════════════════════════════════════════════ -->
-<!-- SCENE 7: Data Sovereignty -->
+<!-- SCENE 7: Fine-Tuning Pipeline -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div class="scene" id="scene-pipeline">
+  <div class="pipeline-layout">
+    <h2>Fine-Tuning Pipeline on Red Hat AI</h2>
+    <div class="pipeline-boundary" id="pipe-boundary">
+      <div class="boundary-label">Red Hat AI</div>
+      <div class="pipeline-flow">
+        <!-- Stage 1: Seed Anchors -->
+        <div class="pipe-stage" id="ps-1">
+          <div class="pipe-node">
+            <div class="pipe-title" style="color:var(--yellow);">Seed Anchors</div>
+            <div class="pipe-sub">48 anchors<br>12 per tier</div>
+          </div>
+        </div>
+        <div class="pipe-arrow" id="pa-1">&rarr;</div>
+        <!-- Stage 2: SDG -->
+        <div class="pipe-stage" id="ps-2">
+          <div class="pipe-node">
+            <div class="pipe-title" style="color:var(--blue);">SDG Pipeline</div>
+            <div class="pipe-sub">6 strategies<br>1,009 examples</div>
+          </div>
+          <div class="pipe-tech" id="pt-2">KubeFlow</div>
+        </div>
+        <div class="pipe-arrow" id="pa-2">&rarr;</div>
+        <!-- Stage 3: Generator + Verifier -->
+        <div class="pipe-stage" id="ps-3">
+          <div class="pipe-node">
+            <div class="pipe-title" style="color:var(--magenta);">LLM Generation</div>
+            <div class="pipe-sub">Kimi K2.6 gen<br>Qwen 3.6 verify</div>
+          </div>
+          <div class="pipe-tech" id="pt-3">KServe + vLLM</div>
+        </div>
+        <div class="pipe-arrow" id="pa-3">&rarr;</div>
+        <!-- Stage 4: Training -->
+        <div class="pipe-stage" id="ps-4">
+          <div class="pipe-node">
+            <div class="pipe-title" style="color:var(--green);">Training</div>
+            <div class="pipe-sub">BatchAllTripletLoss<br>805 examples</div>
+          </div>
+          <div class="pipe-tech" id="pt-4">Kueue GPU Sched</div>
+        </div>
+        <div class="pipe-arrow" id="pa-4">&rarr;</div>
+        <!-- Stage 5: Eval -->
+        <div class="pipe-stage" id="ps-5">
+          <div class="pipe-node">
+            <div class="pipe-title" style="color:var(--yellow);">Evaluation</div>
+            <div class="pipe-sub">204 test set<br>accuracy + F1</div>
+          </div>
+          <div class="pipe-tech" id="pt-5">MLFlow</div>
+        </div>
+        <div class="pipe-arrow" id="pa-5">&rarr;</div>
+        <!-- Stage 6: Deploy -->
+        <div class="pipe-stage" id="ps-6">
+          <div class="pipe-node">
+            <div class="pipe-title" style="color:var(--red);">Deploy</div>
+            <div class="pipe-sub">Semantic Router<br>model swap</div>
+          </div>
+          <div class="pipe-tech" id="pt-6">Red Hat AI</div>
+        </div>
+      </div>
+    </div>
+    <!-- Metrics row -->
+    <div class="pipeline-metrics">
+      <div class="pipe-metric" id="pm-1">
+        <div class="metric-val" style="color:var(--red);">80.4%</div>
+        <div class="metric-label">Baseline accuracy</div>
+      </div>
+      <div class="pipe-metric" id="pm-2">
+        <div class="metric-val" style="color:var(--green);">98.5%</div>
+        <div class="metric-label">After fine-tuning</div>
+      </div>
+      <div class="pipe-metric" id="pm-3">
+        <div class="metric-val" style="color:var(--blue);">48 &rarr; 805</div>
+        <div class="metric-label">Seeds &rarr; training examples</div>
+      </div>
+      <div class="pipe-metric" id="pm-4">
+        <div class="metric-val" style="color:var(--yellow);">3</div>
+        <div class="metric-label">Errors in 204 tests</div>
+      </div>
+    </div>
+  </div>
+  <div class="explainer">
+    <h3>End-to-End on Red Hat</h3>
+    <p><em>OpenShift AI</em> hosts the full pipeline: LLMs for synthetic data generation served via <em>KServe + vLLM</em>, GPU scheduling via <em>Kueue</em>, and the finetuned model deployed back to the router.</p>
+    <p>The generator (Kimi K2.6 671B) and verifier (Qwen 3.6 27B) both run on <em>NVIDIA H200</em> nodes in the same cluster.</p>
+    <div class="takeaway">
+      <p>From seed anchors to production model. One platform, fully automated.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SCENE 8: Data Sovereignty -->
 <!-- ════════════════════════════════════════════════════════ -->
 <div class="scene" id="scene-sovereignty">
   <div class="sov-layout">
@@ -1785,7 +1998,7 @@ canvas#particleCanvas {
         <div class="zone-title">On-Premise (Data Center)</div>
         <div class="zone-model">
           <div style="font-weight:700;font-size:15px;">Sovereign LLM</div>
-          <div style="font-size:14px;color:var(--text-dim);">PII, financial data, regulated queries — data never leaves the building</div>
+          <div style="font-size:14px;color:var(--text-dim);">PII, financial data, regulated queries. Data never leaves the building</div>
         </div>
         <div class="zone-model">
           <div style="font-weight:700;font-size:15px;">Safety Model</div>
@@ -1815,19 +2028,19 @@ canvas#particleCanvas {
     <div class="sensitivity-scale">
       <div class="sens-level sens-critical" id="sens-1">
         <div class="sens-label">Critical</div>
-        <div class="sens-desc">PII, account data, SSNs — on-prem only, full audit trail</div>
+        <div class="sens-desc">PII, account data, SSNs.on-prem only, full audit trail</div>
       </div>
       <div class="sens-level sens-high" id="sens-2">
         <div class="sens-label">High</div>
-        <div class="sens-desc">Financial analysis, trade data — on-prem preferred, redacted cloud</div>
+        <div class="sens-desc">Financial analysis, trade data.on-prem preferred, redacted cloud</div>
       </div>
       <div class="sens-level sens-medium" id="sens-3">
         <div class="sens-label">Medium</div>
-        <div class="sens-desc">Internal docs, policies — cloud with DLP controls</div>
+        <div class="sens-desc">Internal docs, policies. Cloud with DLP controls</div>
       </div>
       <div class="sens-level sens-low" id="sens-4">
         <div class="sens-label">Low</div>
-        <div class="sens-desc">Public info, general queries — any model, any location</div>
+        <div class="sens-desc">Public info, general queries.any model, any location</div>
       </div>
     </div>
     <div style="font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-dim);margin-top:4px;">Defense in Depth</div>
@@ -1835,17 +2048,17 @@ canvas#particleCanvas {
       <div class="defense-layer" id="def-1">
         <div class="layer-num" style="color:var(--red)">01</div>
         <div class="layer-title">Semantic Routing</div>
-        <div class="layer-desc">Covers the majority of cases — classifies and routes by content sensitivity</div>
+        <div class="layer-desc">Covers the majority of cases. Classifies and routes by content sensitivity</div>
       </div>
       <div class="defense-layer" id="def-2">
         <div class="layer-num" style="color:var(--yellow)">02</div>
         <div class="layer-title">Eval &amp; Guardrails</div>
-        <div class="layer-desc">Continuous evaluation catches what routing misses — model output validation</div>
+        <div class="layer-desc">Continuous evaluation catches what routing misses. Model output validation</div>
       </div>
       <div class="defense-layer" id="def-3">
         <div class="layer-num" style="color:var(--green)">03</div>
         <div class="layer-title">Egress Controls</div>
-        <div class="layer-desc">Final stopgap — filter sensitive data from responses before reaching users</div>
+        <div class="layer-desc">Final stopgap. Filter sensitive data from responses before reaching users</div>
       </div>
     </div>
   </div>
@@ -1929,10 +2142,10 @@ canvas#particleCanvas {
   </div>
   <div class="explainer">
     <h3>8 Neural Classifiers</h3>
-    <p>Athena ships with neural classifiers built on mmBERT-32K — supporting 1,800+ languages. They run as <em>routing signals</em>, not standalone guardrails.</p>
-    <p>Safety rules at <em>priority 90+</em> fire before any routing decision — a jailbreak attempt is blocked before it ever reaches a model.</p>
+    <p>Athena ships with neural classifiers built on mmBERT-32K. Supporting 1,800+ languages. They run as <em>routing signals</em>, not standalone guardrails.</p>
+    <p>Safety rules at <em>priority 90+</em> fire before any routing decision. A jailbreak attempt is blocked before it ever reaches a model.</p>
     <div class="takeaway">
-      <p>Egress guardrails are the final stopgap — even if a harmful response is generated, it's filtered before reaching the user.</p>
+      <p>Egress guardrails are the final stopgap. Even if a harmful response is generated, it's filtered before reaching the user.</p>
     </div>
   </div>
 </div>
@@ -2003,7 +2216,7 @@ canvas#particleCanvas {
       <div class="benefit-card" id="ben-3">
         <div class="ben-icon" style="color:var(--magenta);">&#x1F6E1;</div>
         <div class="ben-title">Safety at Scale</div>
-        <div class="ben-desc">Every agent request passes through safety-aware classification automatically — jailbreak attempts and PII are detected at the routing layer, with dedicated guardrails handling output safety.</div>
+        <div class="ben-desc">Every agent request passes through safety-aware classification automatically. Jailbreak attempts and PII are detected at the routing layer, with dedicated guardrails handling output safety.</div>
       </div>
     </div>
     <div class="callout" id="agent-callout">
@@ -2012,10 +2225,10 @@ canvas#particleCanvas {
   </div>
   <div class="explainer">
     <h3>The Agent Cost Problem</h3>
-    <p>A single agent task can generate <em>10-50+ LLM calls</em> — tool lookups, code generation, reasoning, summarization.</p>
+    <p>A single agent task can generate <em>10-50+ LLM calls</em>. Tool lookups, code generation, reasoning, summarization.</p>
     <p>Without routing, every call hits the same expensive model. With semantic routing, each call goes to the <em>right model at the right cost</em>.</p>
     <div class="takeaway">
-      <p>Agents gain multi-model intelligence transparently — no SDK changes, no model selection logic in agent code.</p>
+      <p>Agents gain multi-model intelligence transparently. No SDK changes, no model selection logic in agent code.</p>
     </div>
   </div>
 </div>
@@ -2031,27 +2244,27 @@ canvas#particleCanvas {
       <div>
         <div class="col-title" style="color:var(--green);">What LLM-d Does</div>
         <ul class="bullet-list" id="llmd-left">
-          <li id="sl-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>KV-cache-aware scheduling</strong> &mdash; routes requests to the pod whose cache already holds the matching prefix</span></li>
-          <li id="sl-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Prefix-hash routing</strong> &mdash; similar prompts always land on the same worker, maximizing cache reuse</span></li>
-          <li id="sl-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Tiered memory offloading</strong> &mdash; spills KV-cache from GPU &rarr; CPU &rarr; storage, keeping hot entries on-device</span></li>
-          <li id="sl-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Continuous batching</strong> &mdash; vLLM serves requests with PagedAttention and tensor parallelism for high throughput</span></li>
+          <li id="sl-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>KV-cache-aware scheduling</strong>routes requests to the pod whose cache already holds the matching prefix</span></li>
+          <li id="sl-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Prefix-hash routing</strong>similar prompts always land on the same worker, maximizing cache reuse</span></li>
+          <li id="sl-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Tiered memory offloading</strong>spills KV-cache from GPU &rarr; CPU &rarr; storage, keeping hot entries on-device</span></li>
+          <li id="sl-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Continuous batching</strong>vLLM serves requests with PagedAttention and tensor parallelism for high throughput</span></li>
         </ul>
       </div>
       <div>
         <div class="col-title" style="color:var(--blue);">Kubernetes-Native Deployment</div>
         <ul class="bullet-list" id="llmd-right">
-          <li id="k8s-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>IntelligentPool CRD</strong> &mdash; defines model backends with capabilities, pricing, and endpoints as K8s resources</span></li>
-          <li id="k8s-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>IntelligentRoute CRD</strong> &mdash; declares routing rules, signal configs, and decision policies as custom resources</span></li>
-          <li id="k8s-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Helm + HPA</strong> &mdash; one-command deployment with auto-scaling; router scales independently from backends</span></li>
-          <li id="k8s-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>OpenShift ready</strong> &mdash; GPU scheduling, multi-cluster federation, hybrid cloud orchestration out of the box</span></li>
+          <li id="k8s-1"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>IntelligentPool CRD</strong>defines model backends with capabilities, pricing, and endpoints as K8s resources</span></li>
+          <li id="k8s-2"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>IntelligentRoute CRD</strong>declares routing rules, signal configs, and decision policies as custom resources</span></li>
+          <li id="k8s-3"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>Helm + HPA</strong>one-command deployment with auto-scaling; router scales independently from backends</span></li>
+          <li id="k8s-4"><span class="bullet-marker">&rsaquo;</span><span class="bullet-text"><strong>OpenShift ready</strong>GPU scheduling, multi-cluster federation, hybrid cloud orchestration out of the box</span></li>
         </ul>
       </div>
     </div>
   </div>
   <div class="explainer">
     <h3>Two Layers, One Stack</h3>
-    <p>The <em>Semantic Router</em> handles the "what" — content classification, policy enforcement, model selection.</p>
-    <p><em>LLM-d</em> handles the "how" — KV-cache indexing, prefix-hash routing, GPU/CPU/storage tiering for maximum throughput.</p>
+    <p>The <em>Semantic Router</em> handles the "what". Content classification, policy enforcement, model selection.</p>
+    <p><em>LLM-d</em> handles the "how". KV-cache indexing, prefix-hash routing, GPU/CPU/storage tiering for maximum throughput.</p>
     <div class="takeaway">
       <p>Deploy anywhere, route intelligently, serve efficiently.</p>
     </div>
@@ -2065,7 +2278,7 @@ canvas#particleCanvas {
   <div class="e2e-layout">
     <h2>End-to-End: Request Lifecycle</h2>
     <div class="e2e-diagram">
-      <!-- SaaS path — outside the boundary -->
+      <!-- SaaS path, outside the boundary -->
       <div class="e2e-saas-row">
         <div class="e2e-branch-arrow" id="e2e-saas-arr">&nearr;</div>
         <div class="e2e-node outside" id="e2e-saas">
@@ -2074,7 +2287,7 @@ canvas#particleCanvas {
         </div>
         <div class="e2e-outside-label" id="e2e-ext-label">External / Cloud</div>
       </div>
-      <!-- On-prem path — inside the boundary -->
+      <!-- On-prem path, inside the boundary -->
       <div class="e2e-onprem-boundary" id="e2e-boundary">
         <div class="boundary-label">Your Infrastructure</div>
         <div class="e2e-onprem-row">
@@ -2135,8 +2348,8 @@ canvas#particleCanvas {
   </div>
   <div class="explainer">
     <h3>Defense in Depth</h3>
-    <p>The <em>Semantic Router</em> classifies and routes — sensitive data never leaves the data center. <em>LLM-d</em> optimizes local inference with KV-cache reuse.</p>
-    <p>But even with perfect routing, model outputs can leak sensitive data. <em>Egress guardrails</em> are the final stopgap — scanning responses before delivery.</p>
+    <p>The <em>Semantic Router</em> classifies and routes.sensitive data never leaves the data center. <em>LLM-d</em> optimizes local inference with KV-cache reuse.</p>
+    <p>But even with perfect routing, model outputs can leak sensitive data. <em>Egress guardrails</em> are the final stopgap. Scanning responses before delivery.</p>
     <div class="takeaway">
       <p>Routing covers ingress. Guardrails cover egress. Together: no sensitive data escapes.</p>
     </div>
@@ -2153,7 +2366,7 @@ canvas#particleCanvas {
       <div class="summary-card" id="sum-1">
         <div class="sum-stat" style="color:var(--red);">86%</div>
         <div class="sum-title">Local Routing</div>
-        <div class="sum-desc">Most requests handled by free on-premise models — cloud reserved for what truly needs it</div>
+        <div class="sum-desc">Most requests handled by free on-premise models. Cloud reserved for what truly needs it</div>
       </div>
       <div class="summary-card" id="sum-2">
         <div class="sum-stat" style="color:var(--green);">98.5%</div>
@@ -2163,22 +2376,22 @@ canvas#particleCanvas {
       <div class="summary-card" id="sum-3">
         <div class="sum-stat" style="color:var(--blue);">40ms</div>
         <div class="sum-title">Routing Latency</div>
-        <div class="sum-desc">P50 routing decision — negligible overhead compared to model inference time</div>
+        <div class="sum-desc">P50 routing decision. Negligible overhead compared to model inference time</div>
       </div>
       <div class="summary-card" id="sum-4">
         <div class="sum-stat" style="color:var(--yellow);">10+</div>
         <div class="sum-title">Routing Classifiers</div>
-        <div class="sum-desc">Jailbreak, PII, hallucination, domain, intent — safety-aware signals on mmBERT-32K</div>
+        <div class="sum-desc">Jailbreak, PII, hallucination, domain, intent. Safety-aware signals on mmBERT-32K</div>
       </div>
       <div class="summary-card" id="sum-5">
         <div class="sum-stat" style="color:var(--magenta);">3</div>
         <div class="sum-title">Defense Layers</div>
-        <div class="sum-desc">Semantic routing + evaluation guardrails + egress controls — defense in depth</div>
+        <div class="sum-desc">Semantic routing + evaluation guardrails + egress controls. Defense in depth</div>
       </div>
       <div class="summary-card" id="sum-6">
         <div class="sum-stat" style="color:var(--cyan);">0</div>
         <div class="sum-title">Code Changes</div>
-        <div class="sum-desc">OpenAI-compatible API throughout — drop-in for existing applications and agent frameworks</div>
+        <div class="sum-desc">OpenAI-compatible API throughout. Drop-in for existing applications and agent frameworks</div>
       </div>
     </div>
   </div>
@@ -2198,7 +2411,7 @@ canvas#particleCanvas {
       </a>
       <a class="resource-card" id="res-2" href="https://github.com/vllm-project/semantic-router" target="_blank">
         <div class="res-title">vLLM Semantic Router</div>
-        <div class="res-desc">Open source project — routing engine, classifiers, signal-decision architecture, Kubernetes CRDs.</div>
+        <div class="res-desc">Open source project. Routing engine, classifiers, signal-decision architecture, Kubernetes CRDs.</div>
         <span class="res-link">github.com/vllm-project</span>
       </a>
       <a class="resource-card" id="res-3" href="https://github.com/llm-d/llm-d" target="_blank">
@@ -2218,7 +2431,7 @@ canvas#particleCanvas {
       </a>
       <a class="resource-card" id="res-6" href="#" target="_blank">
         <div class="res-title">Conference Talk</div>
-        <div class="res-desc">Smarter Routing for Safer AI — vLLM Semantic Router meets the LLM-d inference stack. Lightning talk.</div>
+        <div class="res-desc">Smarter Routing for Safer AI.vLLM Semantic Router meets the LLM-d inference stack. Lightning talk.</div>
         <span class="res-link">Christopher Nuland, Red Hat</span>
       </a>
     </div>
@@ -2229,12 +2442,12 @@ canvas#particleCanvas {
 // ── Scene management ──
 const scenes = [
   'scene-intro', 'scene-challenge', 'scene-capabilities', 'scene-arch',
-  'scene-signals', 'scene-cost', 'scene-finetuning', 'scene-sovereignty',
+  'scene-signals', 'scene-cost', 'scene-finetuning', 'scene-pipeline', 'scene-sovereignty',
   'scene-guardrails', 'scene-agents', 'scene-llmd', 'scene-e2e', 'scene-summary', 'scene-resources'
 ];
 const sceneLabels = [
   'Introduction', 'The Challenge', 'The Solution', 'Architecture',
-  'Signals & Decisions', 'Cost Optimization', 'Fine-Tuning', 'Data Sovereignty',
+  'Signals & Decisions', 'Cost Optimization', 'Fine-Tuning', 'FT Pipeline', 'Data Sovereignty',
   'Enterprise Guardrails', 'Agentic AI', 'LLM-d Integration', 'End-to-End Flow', 'Summary', 'Resources'
 ];
 
@@ -2266,6 +2479,7 @@ function resetScene(sceneId) {
   el.querySelectorAll('.kv-match').forEach(e => e.classList.remove('kv-match'));
   el.querySelectorAll('.egress-pass').forEach(e => e.classList.remove('egress-pass'));
   el.querySelectorAll('.egress-block').forEach(e => e.classList.remove('egress-block'));
+  el.querySelectorAll('.pipe-active').forEach(e => e.classList.remove('pipe-active'));
   el.querySelectorAll('[style*="borderColor"]').forEach(e => e.style.borderColor = '');
 }
 
@@ -2391,13 +2605,14 @@ function runSceneAnimation(idx) {
     case 4: animSignals(); break;
     case 5: animCost(); break;
     case 6: animFinetuning(); break;
-    case 7: animSovereignty(); break;
-    case 8: animGuardrails(); break;
-    case 9: animAgents(); break;
-    case 10: animLLMd(); break;
-    case 11: animE2E(); break;
-    case 12: animSummary(); break;
-    case 13: animResources(); break;
+    case 7: animPipeline(); break;
+    case 8: animSovereignty(); break;
+    case 9: animGuardrails(); break;
+    case 10: animAgents(); break;
+    case 11: animLLMd(); break;
+    case 12: animE2E(); break;
+    case 13: animSummary(); break;
+    case 14: animResources(); break;
   }
 }
 
@@ -2507,6 +2722,49 @@ function animFinetuning() {
   const bullets = ['ft-1','ft-2','ft-3','ft-4','ft-5'];
   bullets.forEach((id, i) => {
     scheduleInScene(() => document.getElementById(id).classList.add('visible'), 300 + i*350);
+  });
+}
+
+function animPipeline() {
+  // Reveal OpenShift AI boundary
+  scheduleInScene(() => {
+    document.getElementById('pipe-boundary').classList.add('visible');
+  }, 200);
+  // Stages appear left to right with arrows
+  const stages = ['ps-1','pa-1','ps-2','pa-2','ps-3','pa-3','ps-4','pa-4','ps-5','pa-5','ps-6'];
+  stages.forEach((id, i) => {
+    scheduleInScene(() => document.getElementById(id).classList.add('visible'), 500 + i*300);
+  });
+  // Tech badges appear after their stage
+  scheduleInScene(() => document.getElementById('pt-2').classList.add('visible'), 1600);
+  scheduleInScene(() => document.getElementById('pt-3').classList.add('visible'), 2200);
+  scheduleInScene(() => document.getElementById('pt-4').classList.add('visible'), 2800);
+  scheduleInScene(() => document.getElementById('pt-5').classList.add('visible'), 3400);
+  scheduleInScene(() => document.getElementById('pt-6').classList.add('visible'), 4000);
+  // Particles flow through pipeline
+  scheduleInScene(() => {
+    spawnParticle(document.getElementById('ps-1'), document.getElementById('ps-2'), '#f0ad4e', 4, 600);
+  }, 4400);
+  scheduleInScene(() => {
+    spawnParticle(document.getElementById('ps-2'), document.getElementById('ps-3'), '#4a90d9', 4, 600);
+  }, 5000);
+  scheduleInScene(() => {
+    spawnParticle(document.getElementById('ps-3'), document.getElementById('ps-4'), '#e44d8e', 4, 600);
+  }, 5600);
+  scheduleInScene(() => {
+    spawnParticle(document.getElementById('ps-4'), document.getElementById('ps-5'), '#5cb85c', 4, 600);
+  }, 6200);
+  scheduleInScene(() => {
+    spawnParticle(document.getElementById('ps-5'), document.getElementById('ps-6'), '#f0ad4e', 4, 600);
+  }, 6800);
+  // Deploy stage lights up
+  scheduleInScene(() => {
+    document.getElementById('ps-6').querySelector('.pipe-node').classList.add('pipe-active');
+  }, 7400);
+  // Metrics appear
+  const metrics = ['pm-1','pm-2','pm-3','pm-4'];
+  metrics.forEach((id, i) => {
+    scheduleInScene(() => document.getElementById(id).classList.add('visible'), 7800 + i*300);
   });
 }
 
@@ -2644,7 +2902,7 @@ function animE2E() {
   scheduleInScene(() => {
     spawnParticle(document.getElementById('e2e-router'), document.getElementById('e2e-m1'), '#5cb85c', 5, 800);
   }, 3400);
-  // Pod 0 lights up — prefix cache hit
+  // Pod 0 lights up, prefix cache hit
   scheduleInScene(() => {
     document.getElementById('e2e-m1').classList.add('kv-match');
   }, 4200);
